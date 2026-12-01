@@ -25,6 +25,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useTranslations } from '../../lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const coachFaqs = [
   {
@@ -168,7 +169,7 @@ export default function CoachesPage() {
       <CoachWorkflowsSection />
       <TopToolsSection />
       <FeaturesSection />
-      <PricingSection />
+      {SHOW_PRICING && <PricingSection />}
       <TestimonialsSection />
       <CoachFAQSection />
       <CTASection />
@@ -217,12 +218,14 @@ function HeroSection() {
               {t('cta')}
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link
-              href="#pricing"
-              className="px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition-all"
-            >
-              {t('viewPricing')}
-            </Link>
+            {SHOW_PRICING && (
+              <Link
+                href="#pricing"
+                className="px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition-all"
+              >
+                {t('viewPricing')}
+              </Link>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-8 mt-12 pt-12 border-t border-white/5">

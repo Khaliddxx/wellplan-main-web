@@ -15,6 +15,7 @@ import {
   ArrowRightLeft,
 } from 'lucide-react';
 import { breadcrumbJsonLd, SITE_URL } from '@/app/lib/seo';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const PATH = '/guides/migrate-to-wellplan';
 
@@ -128,7 +129,7 @@ const faqs = [
   },
   {
     q: 'How much does WellPlan cost compared to other CRMs?',
-    a: 'WellPlan plans start at $97/month with all features included and unlimited contacts. Most teams switching from contact-tier-priced CRMs reduce their monthly cost significantly while consolidating CRM, marketing automation, SMS, WhatsApp, calendars, funnels, payments, and AI into one platform.',
+    a: 'WellPlan is quoted per business after a short call, with every feature included and unlimited contacts. Most teams switching from contact-tier-priced CRMs reduce their monthly cost significantly while consolidating CRM, marketing automation, SMS, WhatsApp, calendars, funnels, payments, and AI into one platform.',
   },
 ];
 
@@ -194,12 +195,14 @@ export default function MigrateToWellplanPage() {
               Talk to a migration specialist
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
-            >
-              See pricing
-            </Link>
+            {SHOW_PRICING && (
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
+              >
+                See pricing
+              </Link>
+            )}
           </div>
         </div>
       </section>

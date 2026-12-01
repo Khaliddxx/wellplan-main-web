@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { industries } from '@/app/lib/industries';
 import { getIndustryContent } from '@/app/lib/industryContent';
 import { Check, ArrowRight } from 'lucide-react';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 export default function IndustryDetail({ params }) {
   const industry = industries.find(i => i.slug === params.slug);
@@ -65,12 +66,14 @@ export default function IndustryDetail({ params }) {
                   Book a free demo
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
-                >
-                  See pricing
-                </Link>
+                {SHOW_PRICING && (
+                  <Link
+                    href="/pricing"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
+                  >
+                    See pricing
+                  </Link>
+                )}
               </div>
             </div>
           </div>

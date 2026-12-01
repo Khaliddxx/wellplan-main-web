@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 export default function MegaNav() {
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -61,14 +62,16 @@ export default function MegaNav() {
               <ResourcesDropdown />
             </NavItem>
 
-            <li className="flex items-center h-full">
-              <Link
-                href="/pricing"
-                className="flex items-center h-full px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-              >
-                Pricing
-              </Link>
-            </li>
+            {SHOW_PRICING && (
+              <li className="flex items-center h-full">
+                <Link
+                  href="/pricing"
+                  className="flex items-center h-full px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                >
+                  Pricing
+                </Link>
+              </li>
+            )}
 
             <li className="flex items-center h-full">
               <Link
@@ -108,9 +111,11 @@ export default function MegaNav() {
             className="lg:hidden border-t border-white/5"
           >
             <div className="px-4 py-4 space-y-2">
-              <Link href="/pricing" className="block px-4 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg">
-                Pricing
-              </Link>
+              {SHOW_PRICING && (
+                <Link href="/pricing" className="block px-4 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg">
+                  Pricing
+                </Link>
+              )}
               <Link href="/contact" className="block px-4 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg">
                 Contact
               </Link>

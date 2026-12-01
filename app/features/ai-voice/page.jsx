@@ -8,6 +8,7 @@ import {
   BarChart3, Shield, Headphones, MessageSquare
 } from 'lucide-react';
 import { useTranslations } from '@/app/lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const featureIcons = {
   inbound: PhoneIncoming,
@@ -62,15 +63,17 @@ export default function VoiceAIPage() {
                 {t('cta')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link href="/pricing" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition">
-                {t('viewPricing')}
-              </Link>
+              {SHOW_PRICING && (
+                <Link href="/pricing" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition">
+                  {t('viewPricing')}
+                </Link>
+              )}
             </div>
 
             <div className="grid grid-cols-3 gap-4 sm:gap-8 max-w-lg mx-auto">
               <div className="text-center">
-                <div className="text-3xl sm:text-4xl font-black text-white mb-1">$0.15</div>
-                <div className="text-xs sm:text-sm text-gray-500">{t('stats.price')}</div>
+                <div className="text-3xl sm:text-4xl font-black text-white mb-1">{SHOW_PRICING ? '$0.15' : t('stats.customValue')}</div>
+                <div className="text-xs sm:text-sm text-gray-500">{SHOW_PRICING ? t('stats.price') : t('stats.customLabel')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl sm:text-4xl font-black text-white mb-1">20+</div>

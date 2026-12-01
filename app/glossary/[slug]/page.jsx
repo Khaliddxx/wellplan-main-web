@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowLeft, BookOpen, Lightbulb, Sparkles, Link2 } from 'lucide-react';
 import { glossaryTerms, getTermBySlug } from '@/app/lib/glossary';
 import { buildMetadata, breadcrumbJsonLd, SITE_URL } from '@/app/lib/seo';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 export async function generateStaticParams() {
   return glossaryTerms.map((t) => ({ slug: t.slug }));
@@ -248,12 +249,14 @@ export default function GlossaryTermPage({ params }) {
               Book a free demo
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
-            >
-              See pricing
-            </Link>
+            {SHOW_PRICING && (
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
+              >
+                See pricing
+              </Link>
+            )}
           </div>
         </div>
       </section>

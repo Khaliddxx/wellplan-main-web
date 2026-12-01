@@ -7,7 +7,6 @@ export const comparisons = {
     heroPitch:
       'All the marketing automation you need — without the HubSpot bill.',
     rows: [
-      { feature: 'Starting price (paid)', wellplan: '$97/mo', competitor: '$890/mo (Pro)' },
       { feature: 'Free trial', wellplan: '14 days, no card', competitor: 'Free CRM, paid features locked' },
       { feature: 'Unlimited contacts', wellplan: 'Yes — all plans', competitor: 'Contact-tier pricing' },
       { feature: 'WhatsApp Business API', wellplan: 'Native', competitor: 'Add-on / 3rd-party' },
@@ -16,7 +15,6 @@ export const comparisons = {
       { feature: 'AI voice agent', wellplan: 'Included', competitor: 'Not offered' },
       { feature: 'White-label', wellplan: 'Yes (Agency plan)', competitor: 'Not offered' },
       { feature: 'Setup time', wellplan: 'Hours', competitor: 'Weeks (Onboarding fee)' },
-      { feature: 'Onboarding fee', wellplan: '$0', competitor: '$3,000+ (Pro/Enterprise)' },
     ],
     whenToChoose: [
       'You\'re an agency, coach, or SMB with under 500 employees',
@@ -45,7 +43,6 @@ export const comparisons = {
       { feature: 'WhatsApp / Instagram setup', wellplan: 'Configured', competitor: 'You configure' },
       { feature: 'EU & MENA compliance', wellplan: 'Pre-configured', competitor: 'You configure' },
       { feature: 'Dedicated success manager', wellplan: 'Business+', competitor: 'No' },
-      { feature: 'Price', wellplan: 'From $97/mo', competitor: '$97/mo (Starter) – $497/mo (Agency)' },
     ],
     whenToChoose: [
       'You want a fully-featured marketing platform without learning every detail yourself',
@@ -76,7 +73,6 @@ export const comparisons = {
       { feature: 'Calendar booking', wellplan: 'Native', competitor: '3rd-party only' },
       { feature: 'Landing pages & funnels', wellplan: 'Native AI builder', competitor: 'Basic templates' },
       { feature: 'White-label', wellplan: 'Yes (Agency)', competitor: 'Not offered' },
-      { feature: 'Starting price', wellplan: '$97/mo', competitor: '$15/mo (Lite, no CRM)' },
     ],
     whenToChoose: [
       'You message customers on WhatsApp, Instagram, or SMS — not just email',

@@ -161,7 +161,7 @@ const faqs = [
   },
   {
     q: 'How does WellPlan pricing compare to HubSpot Marketing Hub?',
-    a: 'WellPlan plans start at $97/month with all features included and unlimited contacts. HubSpot Marketing Hub Pro starts around $890/month and is priced by contact count, with a separate onboarding fee on Pro and Enterprise tiers. Most teams switching from HubSpot Pro see a substantial monthly reduction plus consolidation across CRM, marketing, sales, and support.',
+    a: 'WellPlan is quoted per business after a short call, with every feature included and unlimited contacts. HubSpot Marketing Hub Pro starts around $890/month and is priced by contact count, with a separate onboarding fee on Pro and Enterprise tiers. Most teams switching from HubSpot Pro see a substantial monthly reduction plus consolidation across CRM, marketing, sales, and support.',
   },
 ];
 

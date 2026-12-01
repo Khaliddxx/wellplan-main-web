@@ -5,6 +5,7 @@ import { motion, useInView } from 'framer-motion';
 import { Check, X, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from '../lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const competitors = [
   { name: 'WellPlan', primary: true },
@@ -139,27 +140,29 @@ export default function ComparisonMatrix() {
             ))}
 
             {/* Pricing Row */}
-            <div className="grid bg-white/[0.02] border-t border-white/10" style={{ gridTemplateColumns: '1.5fr repeat(4, 1fr)' }}>
-              <div className="p-3 sm:p-6 flex items-center">
-                <span className="text-xs sm:text-sm font-semibold text-white">{t('startingPrice')}</span>
+            {SHOW_PRICING && (
+              <div className="grid bg-white/[0.02] border-t border-white/10" style={{ gridTemplateColumns: '1.5fr repeat(4, 1fr)' }}>
+                <div className="p-3 sm:p-6 flex items-center">
+                  <span className="text-xs sm:text-sm font-semibold text-white">{t('startingPrice')}</span>
+                </div>
+                <div className="p-3 sm:p-4 text-center bg-[#214CE5]/10">
+                  <div className="text-xl sm:text-2xl font-black text-[#214CE5]">$97</div>
+                  <div className="text-xs text-gray-500">{t('perMonth')}</div>
+                </div>
+                <div className="p-3 sm:p-4 text-center">
+                  <div className="text-xl sm:text-2xl font-bold text-gray-400">$800</div>
+                  <div className="text-xs text-gray-500">{t('perMonth')}</div>
+                </div>
+                <div className="p-3 sm:p-4 text-center">
+                  <div className="text-xl sm:text-2xl font-bold text-gray-400">$1,500</div>
+                  <div className="text-xs text-gray-500">{t('perMonth')}</div>
+                </div>
+                <div className="p-3 sm:p-4 text-center">
+                  <div className="text-xl sm:text-2xl font-bold text-gray-400">$149</div>
+                  <div className="text-xs text-gray-500">{t('perMonth')}</div>
+                </div>
               </div>
-              <div className="p-3 sm:p-4 text-center bg-[#214CE5]/10">
-                <div className="text-xl sm:text-2xl font-black text-[#214CE5]">$97</div>
-                <div className="text-xs text-gray-500">{t('perMonth')}</div>
-              </div>
-              <div className="p-3 sm:p-4 text-center">
-                <div className="text-xl sm:text-2xl font-bold text-gray-400">$800</div>
-                <div className="text-xs text-gray-500">{t('perMonth')}</div>
-              </div>
-              <div className="p-3 sm:p-4 text-center">
-                <div className="text-xl sm:text-2xl font-bold text-gray-400">$1,500</div>
-                <div className="text-xs text-gray-500">{t('perMonth')}</div>
-              </div>
-              <div className="p-3 sm:p-4 text-center">
-                <div className="text-xl sm:text-2xl font-bold text-gray-400">$149</div>
-                <div className="text-xs text-gray-500">{t('perMonth')}</div>
-              </div>
-            </div>
+            )}
           </div>
         </motion.div>
 

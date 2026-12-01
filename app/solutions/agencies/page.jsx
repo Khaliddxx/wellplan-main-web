@@ -5,6 +5,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { Building2, CheckCircle, ArrowRight, Zap, Users, BarChart3, Globe, Layers, Bot, Star, Rocket, Shield } from 'lucide-react';
 import { useTranslations } from '../../lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 export default function AgenciesPage() {
   const t = useTranslations('agenciesPage');
@@ -15,7 +16,7 @@ export default function AgenciesPage() {
       <HeroSection t={t} />
       <PainPointsSection t={t} />
       <FeaturesSection t={t} />
-      <PricingSection t={t} />
+      {SHOW_PRICING && <PricingSection t={t} />}
       <CTASection t={t} />
     </div>
   );
