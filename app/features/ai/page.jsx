@@ -8,6 +8,7 @@ import {
   Sparkles, Bot
 } from 'lucide-react';
 import { useTranslations } from '@/app/lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const toolIcons = {
   conversation: MessageCircle,
@@ -82,8 +83,8 @@ export default function AIOverviewPage() {
                 <div className="text-xs sm:text-sm text-gray-500">{t('stats.availability')}</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl sm:text-4xl font-black text-white mb-1">$397</div>
-                <div className="text-xs sm:text-sm text-gray-500">{t('stats.price')}</div>
+                <div className="text-3xl sm:text-4xl font-black text-white mb-1">{SHOW_PRICING ? '$397' : t('stats.customValue')}</div>
+                <div className="text-xs sm:text-sm text-gray-500">{SHOW_PRICING ? t('stats.price') : t('stats.customLabel')}</div>
               </div>
             </div>
 
@@ -176,67 +177,69 @@ export default function AIOverviewPage() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-16 sm:py-24 border-t border-white/5">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-black mb-4">
-              {t('pricing.title')} <span className="text-[#6B8EFF]">{t('pricing.titleHighlight')}</span>
-            </h2>
-            <p className="text-lg text-gray-400">
-              {t('pricing.subtitle')}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Pay Per Use */}
-            <div className="p-8 bg-[#111111] border border-white/5 rounded-2xl">
-              <h3 className="text-xl font-bold mb-2">{t('pricing.payPerUse.title')}</h3>
-              <p className="text-gray-400 mb-6">{t('pricing.payPerUse.subtitle')}</p>
-              <ul className="space-y-3 mb-6">
-                {(t('pricing.payPerUse.items') || '').split('|').map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-3 text-sm text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Link 
-                href="/pricing"
-                className="block text-center py-3 border border-white/10 rounded-xl font-semibold hover:bg-white/5 transition"
-              >
-                {t('pricing.payPerUse.cta')}
-              </Link>
+      {SHOW_PRICING && (
+        <section className="py-16 sm:py-24 border-t border-white/5">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl sm:text-4xl font-black mb-4">
+                {t('pricing.title')} <span className="text-[#6B8EFF]">{t('pricing.titleHighlight')}</span>
+              </h2>
+              <p className="text-lg text-gray-400">
+                {t('pricing.subtitle')}
+              </p>
             </div>
-
-            {/* Unlimited */}
-            <div className="p-8 bg-gradient-to-br from-[#214CE5]/10 to-purple-500/10 border border-[#214CE5]/30 rounded-2xl relative overflow-hidden">
-              <div className="absolute top-4 right-4 px-2 py-1 bg-emerald-500/20 rounded text-xs font-bold text-emerald-400">
-                {t('pricing.unlimited.badge')}
+  
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Pay Per Use */}
+              <div className="p-8 bg-[#111111] border border-white/5 rounded-2xl">
+                <h3 className="text-xl font-bold mb-2">{t('pricing.payPerUse.title')}</h3>
+                <p className="text-gray-400 mb-6">{t('pricing.payPerUse.subtitle')}</p>
+                <ul className="space-y-3 mb-6">
+                  {(t('pricing.payPerUse.items') || '').split('|').map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-3 text-sm text-gray-300">
+                      <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link 
+                  href="/pricing"
+                  className="block text-center py-3 border border-white/10 rounded-xl font-semibold hover:bg-white/5 transition"
+                >
+                  {t('pricing.payPerUse.cta')}
+                </Link>
               </div>
-              <h3 className="text-xl font-bold mb-2">{t('pricing.unlimited.title')}</h3>
-              <div className="flex items-baseline gap-1 mb-2">
-                <span className="text-4xl font-black">{t('pricing.unlimited.price')}</span>
-                <span className="text-gray-400">{t('pricing.unlimited.period')}</span>
+  
+              {/* Unlimited */}
+              <div className="p-8 bg-gradient-to-br from-[#214CE5]/10 to-purple-500/10 border border-[#214CE5]/30 rounded-2xl relative overflow-hidden">
+                <div className="absolute top-4 right-4 px-2 py-1 bg-emerald-500/20 rounded text-xs font-bold text-emerald-400">
+                  {t('pricing.unlimited.badge')}
+                </div>
+                <h3 className="text-xl font-bold mb-2">{t('pricing.unlimited.title')}</h3>
+                <div className="flex items-baseline gap-1 mb-2">
+                  <span className="text-4xl font-black">{t('pricing.unlimited.price')}</span>
+                  <span className="text-gray-400">{t('pricing.unlimited.period')}</span>
+                </div>
+                <p className="text-gray-400 mb-6">{t('pricing.unlimited.subtitle')}</p>
+                <ul className="space-y-3 mb-6">
+                  {(t('pricing.unlimited.items') || '').split('|').map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-3 text-sm text-gray-300">
+                      <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link 
+                  href="/demo"
+                  className="block text-center py-3 bg-[#214CE5] rounded-xl font-semibold hover:bg-[#1a3db8] transition"
+                >
+                  {t('pricing.unlimited.cta')}
+                </Link>
               </div>
-              <p className="text-gray-400 mb-6">{t('pricing.unlimited.subtitle')}</p>
-              <ul className="space-y-3 mb-6">
-                {(t('pricing.unlimited.items') || '').split('|').map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-3 text-sm text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Link 
-                href="/demo"
-                className="block text-center py-3 bg-[#214CE5] rounded-xl font-semibold hover:bg-[#1a3db8] transition"
-              >
-                {t('pricing.unlimited.cta')}
-              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="py-16 sm:py-24">
@@ -261,12 +264,14 @@ export default function AIOverviewPage() {
                   {t('finalCta.demo')}
                   <ArrowRight className="w-5 h-5" />
                 </Link>
-                <Link 
-                  href="/pricing" 
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/20 font-bold rounded-xl hover:bg-white/20 transition"
-                >
-                  {t('finalCta.pricing')}
-                </Link>
+                {SHOW_PRICING && (
+                  <Link 
+                    href="/pricing" 
+                    className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/20 font-bold rounded-xl hover:bg-white/20 transition"
+                  >
+                    {t('finalCta.pricing')}
+                  </Link>
+                )}
               </div>
             </div>
           </div>

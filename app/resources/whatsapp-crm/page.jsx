@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { breadcrumbJsonLd } from '@/app/lib/seo';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const faqs = [
   {
@@ -556,12 +557,14 @@ export default function WhatsAppCrmPage() {
               Book a free demo
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
-            >
-              See pricing
-            </Link>
+            {SHOW_PRICING && (
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
+              >
+                See pricing
+              </Link>
+            )}
           </div>
         </div>
       </section>

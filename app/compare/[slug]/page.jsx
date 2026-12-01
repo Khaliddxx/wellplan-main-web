@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Check, X, ArrowRight } from 'lucide-react';
 import { comparisons } from '@/app/lib/comparisons';
 import { buildMetadata, breadcrumbJsonLd, SITE_URL } from '@/app/lib/seo';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const slugToKey = {
   'wellplan-vs-hubspot': 'hubspot',
@@ -59,7 +60,7 @@ export default function ComparePage({ params }) {
         name: `How does WellPlan pricing compare to ${c.competitorName}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `WellPlan starts at $97/month with all features included and unlimited contacts. Compare that to ${c.competitorName}'s pricing tiers — see the full table on this page.`,
+          text: `WellPlan is quoted per business after a short call, based on what you need set up, with unlimited contacts and every feature included. See how the features compare to ${c.competitorName} in the table on this page.`,
         },
       },
       {
@@ -101,12 +102,14 @@ export default function ComparePage({ params }) {
               Book a free demo
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
-            >
-              See pricing
-            </Link>
+            {SHOW_PRICING && (
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
+              >
+                See pricing
+              </Link>
+            )}
           </div>
         </div>
       </section>

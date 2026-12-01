@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronDown, ChevronRight, Zap, ArrowRight, BarChart3, BookOpen, FileText, Calculator, HelpCircle, Play, Newspaper, Calendar, Briefcase, GraduationCap, Stethoscope, Car, Utensils, Dumbbell, ShoppingCart, Home, Target, Building2, Users, Bot, Handshake, MessageSquare, ScrollText } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTranslations, useLocale } from '../lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 // Helper to create locale-aware links
 function useLocalePath() {
@@ -217,7 +218,9 @@ export default function Navigation() {
               </button>
             </div>
 
-            <Link href={localePath('/pricing')} className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition">{t('pricing')}</Link>
+            {SHOW_PRICING && (
+              <Link href={localePath('/pricing')} className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition">{t('pricing')}</Link>
+            )}
             <Link href={localePath('/contact')} className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition">{t('contact')}</Link>
           </div>
 
@@ -330,7 +333,9 @@ export default function Navigation() {
           
           {/* Main Links */}
           <div className="px-4 py-2 mt-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('company')}</div>
-          <Link href={localePath('/pricing')} className="block px-4 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>{t('pricing')}</Link>
+          {SHOW_PRICING && (
+            <Link href={localePath('/pricing')} className="block px-4 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>{t('pricing')}</Link>
+          )}
           <Link href={localePath('/demo')} className="block px-4 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>{tc('bookDemo')}</Link>
           <Link href={localePath('/contact')} className="block px-4 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>{tc('support')}</Link>
           <Link href={localePath('/glossary')} className="block px-4 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg" onClick={() => setMobileOpen(false)}>{t('glossary') || 'Glossary'}</Link>

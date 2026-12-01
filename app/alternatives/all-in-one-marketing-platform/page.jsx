@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { breadcrumbJsonLd } from '@/app/lib/seo';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const stackProblems = [
   {
@@ -241,8 +242,8 @@ export default function AllInOneMarketingPlatformPage() {
           </p>
           <p className="text-base sm:text-lg text-gray-400 max-w-3xl">
             Stop wiring together a dozen subscriptions just to follow up with a lead. Run capture,
-            nurture, and close from a single source of truth — starting at $97/mo with every
-            feature included.
+            nurture, and close from a single source of truth, set up around how your business
+            already works.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -252,12 +253,14 @@ export default function AllInOneMarketingPlatformPage() {
               Book a free demo
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
-            >
-              See pricing
-            </Link>
+            {SHOW_PRICING && (
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold transition"
+              >
+                See pricing
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -429,18 +432,17 @@ export default function AllInOneMarketingPlatformPage() {
       {/* Pricing position */}
       <section className="py-16 sm:py-20 border-b border-white/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Honest, predictable pricing</h2>
+          <h2 className="text-3xl sm:text-4xl font-black mb-4">A plan built around your business</h2>
           <p className="text-lg sm:text-xl text-gray-300 leading-relaxed">
-            From <span className="text-white font-bold">$97/mo</span> with every feature included.
-            No per-contact fees. No per-channel fees. No per-seat surprise charges. Pick the plan
-            that fits your team size — everything else is in the box.
+            Every business gets a setup and a quote shaped around what it actually needs, agreed on
+            a short call. No per-contact fees. No per-channel fees. No per-seat surprise charges.
           </p>
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
             <Link
-              href="/pricing"
+              href="/demo"
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#214CE5] hover:bg-[#1a3db8] rounded-xl font-semibold transition"
             >
-              See full pricing
+              Get a custom quote
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

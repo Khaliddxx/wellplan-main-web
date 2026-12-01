@@ -710,7 +710,7 @@
     "headline": "Ontmoet Je",
     "headlineHighlight": "AI Team",
     "subtitle": "6 krachtige AI-tools die 24/7 werken om leads te vangen, klanten te betrekken en je bedrijf op autopilot te laten groeien.",
-    "stats": { "tools": "AI Tools", "availability": "Beschikbaarheid", "price": "/ma Onbeperkt" },
+    "stats": { "tools": "AI Tools", "availability": "Beschikbaarheid", "price": "/ma Onbeperkt", "customValue": "Op maat", "customLabel": "Plan voor jou gebouwd" },
     "meta": { "title": "AI Medewerker Suite | WellPlan", "description": "6 krachtige AI-tools: Conversatie AI, Voice AI, Reviews AI, Content AI, Funnel AI en Workflow AI. Automatiseer je bedrijf 24/7." },
     "cta": "Bekijk AI Demo",
     "gridTitle": "Kies Je",
@@ -743,7 +743,7 @@
     "subtitle": "Zet AI-agenten in die inkomende en uitgaande gesprekken afhandelen met natuurlijke spraakconversaties. Kwalificeer leads, boek afspraken en bied ondersteuning — 24/7.",
     "cta": "Beluister Voice AI Demo",
     "viewPricing": "Bekijk Prijzen",
-    "stats": { "price": "/minuut", "languages": "Talen", "availability": "Beschikbaarheid" },
+    "stats": { "price": "/minuut", "languages": "Talen", "availability": "Beschikbaarheid", "customValue": "Op maat", "customLabel": "Plan voor jou gebouwd" },
     "featuresTitle": "Voice AI",
     "featuresHighlight": "Functies",
     "features": {
@@ -915,8 +915,8 @@
       "analytics": { "title": "Analytics & Rapportage", "description": "Zie wat werkt met realtime dashboards en conversietracking." }
     },
     "pricingTitle": "Exclusieve PSEO Partner",
-    "pricingHighlight": "Prijzen",
-    "pricingSubtitle": "Speciale tarieven voor PSEO-partners. Start vandaag nog.",
+    "pricingHighlight": "Plan",
+    "pricingSubtitle": "Speciale voorwaarden voor PSEO-partners, afgestemd op je bureau. Plan een gesprek voor je offerte.",
     "plan": {
       "label": "PSEO PARTNER PLAN",
       "name": "WellPlan Pro",
@@ -933,7 +933,7 @@
     "faqTitle": "Vragen?",
     "faqHighlight": "Wij Hebben Antwoorden",
     "faq": {
-      "setup": { "q": "Wat is inbegrepen bij de setup-kosten?", "a": "De €497 setup-kosten dekken je dedicated snapshot-configuratie, aangepaste velden, pipelines, automatiseringen en een 1-op-1 onboardingsessie om ervoor te zorgen dat alles is ingesteld voor je specifieke behoeften." },
+      "setup": { "q": "Wat is inbegrepen bij de setup?", "a": "Je setup omvat een dedicated snapshot-configuratie, aangepaste velden, pipelines, automatiseringen en een 1-op-1 onboardingsessie, zodat alles past bij je specifieke behoeften. De scope en je offerte spreken we af tijdens het strategiegesprek." },
       "onboarding": { "q": "Hoe lang duurt onboarding?", "a": "De meeste partners zijn binnen 48-72 uur volledig ingesteld. We plannen je onboarding-gesprek direct na betaling, en je hebt meteen toegang tot je account." },
       "cancel": { "q": "Is er een contract of kan ik op elk moment opzeggen?", "a": "Geen langetermijncontracten. Je kunt op elk moment opzeggen. We bieden ook een 14 dagen geld-terug-garantie als je niet tevreden bent." }
     },

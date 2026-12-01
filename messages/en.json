@@ -710,7 +710,7 @@
     "headline": "Meet Your",
     "headlineHighlight": "AI Team",
     "subtitle": "6 powerful AI tools that work 24/7 to capture leads, engage customers, and grow your business on autopilot.",
-    "stats": { "tools": "AI Tools", "availability": "Availability", "price": "/mo Unlimited" },
+    "stats": { "tools": "AI Tools", "availability": "Availability", "price": "/mo Unlimited", "customValue": "Custom", "customLabel": "Plan built for you" },
     "cta": "See AI Demo",
     "gridTitle": "Choose Your",
     "gridHighlight": "AI Employee",
@@ -742,7 +742,7 @@
     "subtitle": "Deploy AI agents that handle inbound and outbound calls with natural voice conversations. Qualify leads, book appointments, and provide support — 24/7.",
     "cta": "Hear Voice AI Demo",
     "viewPricing": "View Pricing",
-    "stats": { "price": "/minute", "languages": "Languages", "availability": "Availability" },
+    "stats": { "price": "/minute", "languages": "Languages", "availability": "Availability", "customValue": "Custom", "customLabel": "Plan built for you" },
     "featuresTitle": "Voice AI",
     "featuresHighlight": "Features",
     "features": {
@@ -914,8 +914,8 @@
       "analytics": { "title": "Analytics & Reporting", "description": "See what's working with real-time dashboards and conversion tracking." }
     },
     "pricingTitle": "Exclusive PSEO Partner",
-    "pricingHighlight": "Pricing",
-    "pricingSubtitle": "Special rates for PSEO partners. Get started today.",
+    "pricingHighlight": "Plan",
+    "pricingSubtitle": "Special terms for PSEO partners, set up around your agency. Book a call to get your quote.",
     "plan": {
       "label": "PSEO PARTNER PLAN",
       "name": "WellPlan Pro",
@@ -932,7 +932,7 @@
     "faqTitle": "Questions?",
     "faqHighlight": "We've Got Answers",
     "faq": {
-      "setup": { "q": "What's included in the setup fee?", "a": "The $497 setup fee covers your dedicated snapshot configuration, custom fields, pipelines, automations, and a 1-on-1 onboarding session to ensure everything is set up for your specific needs." },
+      "setup": { "q": "What's included in the setup?", "a": "Your setup covers a dedicated snapshot configuration, custom fields, pipelines, automations, and a 1-on-1 onboarding session so everything fits your specific needs. We agree the scope and your quote on the strategy call." },
       "onboarding": { "q": "How long does onboarding take?", "a": "Most partners are fully set up within 48-72 hours. We'll schedule your onboarding call right after payment, and you'll have access to your account immediately." },
       "cancel": { "q": "Is there a contract or can I cancel anytime?", "a": "No long-term contracts. You can cancel anytime. We also offer a 14-day money-back guarantee if you're not satisfied." }
     },

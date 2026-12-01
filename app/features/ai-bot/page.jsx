@@ -9,6 +9,7 @@ import {
   Workflow, PlayCircle, ThumbsUp, MessageCircle
 } from 'lucide-react';
 import { useTranslations } from '@/app/lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const channels = [
   { name: 'WhatsApp', color: '#25D366', primary: true },
@@ -95,12 +96,14 @@ export default function AIBotPage() {
                 {t('ctaButton')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link 
-                href="/pricing"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition"
-              >
-                {t('viewPricing')}
-              </Link>
+              {SHOW_PRICING && (
+                <Link 
+                  href="/pricing"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition"
+                >
+                  {t('viewPricing')}
+                </Link>
+              )}
             </div>
 
             {/* Stats */}
@@ -477,12 +480,14 @@ export default function AIBotPage() {
                   {t('cta.demo')}
                   <ArrowRight className="w-5 h-5" />
                 </Link>
-                <Link 
-                  href="/pricing" 
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/20 font-bold rounded-xl hover:bg-white/20 transition"
-                >
-                  {t('cta.pricing')}
-                </Link>
+                {SHOW_PRICING && (
+                  <Link 
+                    href="/pricing" 
+                    className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/20 font-bold rounded-xl hover:bg-white/20 transition"
+                  >
+                    {t('cta.pricing')}
+                  </Link>
+                )}
               </div>
             </div>
           </div>

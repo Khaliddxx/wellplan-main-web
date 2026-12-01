@@ -9,6 +9,7 @@ import {
   BarChart3, Shield, Headphones
 } from 'lucide-react';
 import { useTranslations } from '@/app/lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 const benefitIcons = {
   inbox: MessageSquare,
@@ -81,13 +82,15 @@ export default function PSEOPartnerPage() {
                 <Calendar className="w-5 h-5" />
                 {t('cta.bookCall')}
               </a>
-              <a 
-                href="#pricing"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition"
-              >
-                <CreditCard className="w-5 h-5" />
-                {t('cta.viewPricing')}
-              </a>
+              {SHOW_PRICING && (
+                <a 
+                  href="#pricing"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition"
+                >
+                  <CreditCard className="w-5 h-5" />
+                  {t('cta.viewPricing')}
+                </a>
+              )}
             </div>
 
             {/* Trust badges */}
@@ -167,13 +170,15 @@ export default function PSEOPartnerPage() {
                   <p className="text-sm text-[#6B8EFF] font-semibold mb-1">{t('plan.label')}</p>
                   <h3 className="text-2xl font-black">{t('plan.name')}</h3>
                 </div>
-                <div className="text-right">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-4xl sm:text-5xl font-black">{t('plan.price')}</span>
-                    <span className="text-gray-400">{t('plan.period')}</span>
+                {SHOW_PRICING && (
+                  <div className="text-right">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-4xl sm:text-5xl font-black">{t('plan.price')}</span>
+                      <span className="text-gray-400">{t('plan.period')}</span>
+                    </div>
+                    <p className="text-sm text-gray-500">{t('plan.setup')}</p>
                   </div>
-                  <p className="text-sm text-gray-500">{t('plan.setup')}</p>
-                </div>
+                )}
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3 mb-8">

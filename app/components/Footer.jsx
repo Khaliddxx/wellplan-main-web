@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Zap } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTranslations } from '../lib/translations';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 export default function Footer() {
   const t = useTranslations('footer');
@@ -74,7 +75,9 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4 text-sm">{t('company')}</h4>
             <ul className="space-y-3">
               <li><Link href="/about" className="text-gray-500 hover:text-white text-sm transition">{t('aboutUs')}</Link></li>
-              <li><Link href="/pricing" className="text-gray-500 hover:text-white text-sm transition">{t('pricing')}</Link></li>
+              {SHOW_PRICING && (
+                <li><Link href="/pricing" className="text-gray-500 hover:text-white text-sm transition">{t('pricing')}</Link></li>
+              )}
               <li><Link href="/demo" className="text-gray-500 hover:text-white text-sm transition">{t('bookDemo')}</Link></li>
               <li><Link href="/partners" className="text-gray-500 hover:text-white text-sm transition">{t('partners')}</Link></li>
               <li><Link href="/contact" className="text-gray-500 hover:text-white text-sm transition">{t('contact')}</Link></li>

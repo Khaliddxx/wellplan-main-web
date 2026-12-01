@@ -5,6 +5,7 @@ import IntegrationBrandIcon from '@/app/components/IntegrationBrandIcons';
 import { useTranslations } from '@/app/lib/translations';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { getIntegrationContent } from '@/app/lib/integrationContent';
+import { SHOW_PRICING } from '@/app/lib/pricing';
 
 export default function IntegrationDetailClient({ integration, relatedIntegrations }) {
   const t = useTranslations('integrationsPage');
@@ -80,13 +81,15 @@ export default function IntegrationDetailClient({ integration, relatedIntegratio
                   {t('detail.connect')} {integration.name}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition"
-                >
-                  See pricing
-                  <ExternalLink className="w-4 h-4" />
-                </Link>
+                {SHOW_PRICING && (
+                  <Link
+                    href="/pricing"
+                    className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white/5 border border-white/10 rounded-xl font-semibold hover:bg-white/10 transition"
+                  >
+                    See pricing
+                    <ExternalLink className="w-4 h-4" />
+                  </Link>
+                )}
               </div>
             </div>
           </div>

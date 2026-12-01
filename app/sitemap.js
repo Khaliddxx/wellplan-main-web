@@ -37,7 +37,6 @@ export default function sitemap() {
   // All static pages with NL alternates
   const staticPageRoutes = [
     // Main pages
-    { route: '/pricing', priority: 0.9, changeFreq: 'weekly' },
     { route: '/demo', priority: 0.9, changeFreq: 'monthly' },
     { route: '/contact', priority: 0.8, changeFreq: 'monthly' },
     { route: '/about', priority: 0.7, changeFreq: 'monthly' },
